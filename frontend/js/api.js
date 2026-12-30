@@ -1,5 +1,5 @@
 // All calls to the backend go through this file.
-const USE_SAMPLE_DATA = true; // set to false when Sufian's API is running
+const USE_SAMPLE_DATA = false; // search now uses the real API
 const API_BASE = "";          // e.g. "http://127.0.0.1:5000" if Flask runs separately
 
 async function apiGet(path, params) {
