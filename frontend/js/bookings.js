@@ -1,22 +1,37 @@
-const params = new URLSearchParams(location.search);
-const seats = (params.get("seats") || "").split(",").filter(Boolean);
-const confirmButton = document.getElementById("confirm");
-const show = (id, text) => (document.getElementById(id).textContent = text);
+// SAMPLE DATA: replace with GET /api/bookings/me when the backend is ready
+const bookings = [
+  { reference: "DEMO-001", route: "Karachi to Hyderabad", date: "2027-01-10", seats: [5, 6], total: 3000, status: "confirmed" },
+  { reference: "DEMO-002", route: "Karachi to Sukkur", date: "2026-12-05", seats: [12], total: 1200, status: "cancelled" },
+];
+const list = document.getElementById("bookings");
 
-// SAMPLE fare for display only: the backend must calculate the real total
-const fare = params.get("schedule_id") === "2" ? 1200 : 1500;
-
-if (!seats.length) {
-  show("route", "No seats selected. Start a search from the home page.");
-  confirmButton.disabled = true;
-} else {
-  show("route", `${params.get("origin")} to ${params.get("destination")}, ${params.get("date")}`);
-  show("seats", `Seats: ${seats.join(", ")}`);
-  show("fare", `Fare: Rs. ${fare} x ${seats.length}`);
-  show("total", `Total: Rs. ${fare * seats.length}`);
+function add(parent, tag, text = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  parent.appendChild(element);
+  return element;
 }
 
-// Replace with POST /api/bookings; show a reference only after the API reports success
-confirmButton.addEventListener("click", () => {
-  show("message", "Demo only: nothing is booked yet because the backend is not connected.");
-});
+function render() {
+  list.textContent = "";
+  if (!bookings.length) add(list, "p", "You have no bookings yet.");
+
+  for (const booking of bookings) {
+    const card = add(list, "div", "", "search-card mb-3");
+    add(card, "h2", `${booking.route} (${booking.reference})`, "h5");
+    add(card, "p", `${booking.date} | Seats: ${booking.seats.join(", ")} | Rs. ${booking.total}`, "mb-1");
+    add(card, "p", `Status: ${booking.status}`, "muted");
+
+    if (booking.status === "confirmed") {
+      add(card, "button", "Cancel booking", "btn btn-outline-danger").addEventListener("click", () => {
+        if (!confirm(`Cancel booking ${booking.reference}?`)) return;
+        // Replace with PATCH /api/bookings/{id}/cancel; update the status only after it succeeds
+        booking.status = "cancelled";
+        render();
+      });
+    }
+  }
+}
+
+render();
