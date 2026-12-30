@@ -1,7 +1,7 @@
 const form = document.getElementById("auth-form");
 const message = document.getElementById("message");
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const confirmField = form.elements.confirm; // only on the register page
@@ -11,7 +11,16 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // Replace with POST /api/auth/login or /api/auth/register. Never store the password in the browser.
   message.className = "muted";
-  message.textContent = "Demo only: accounts will work when the backend is connected.";
+  message.textContent = "Please wait...";
+
+  // The register page has a confirm field; the sign-in page does not
+  const path = confirmField ? "/api/auth/register" : "/api/auth/login";
+  try {
+    await apiPost(path, Object.fromEntries(new FormData(form)));
+    location.href = "index.html";
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message;
+  }
 });

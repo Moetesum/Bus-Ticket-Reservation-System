@@ -11,3 +11,16 @@ async function apiGet(path, params) {
   }
   return body.data;
 }
+
+async function apiPost(path, data = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body?.success) {
+    throw new Error(body?.error?.message || "The server could not complete the request.");
+  }
+  return body.data;
+}
