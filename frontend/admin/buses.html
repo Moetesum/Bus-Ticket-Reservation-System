@@ -8,27 +8,26 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a></div>
-  </nav>
+  <nav class="site-nav"><div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a><a href="../index.html">Home</a></div></nav>
   <main class="container py-4">
     <h1 class="h3">Buses</h1>
-    <p class="muted">Sample data until the backend is connected.</p>
-    <form id="bus-form" class="search-card row g-2 mb-3">
-      <div class="col-md-3"><input name="number" class="form-control" placeholder="Bus number" aria-label="Bus number" maxlength="30" required></div>
-      <div class="col-md-3"><input name="operator" class="form-control" placeholder="Operator" aria-label="Operator" maxlength="120" required></div>
-      <div class="col-md-2"><input name="name" class="form-control" placeholder="Bus name" aria-label="Bus name" maxlength="100" required></div>
-      <div class="col-md-2"><input name="seats" type="number" min="1" class="form-control" placeholder="Seats" aria-label="Total seats" required></div>
-      <div class="col-md-2"><button class="btn btn-search w-100">Add bus</button></div>
-      <p id="message" class="error mb-0" role="alert"></p>
+    <p id="message" class="error" role="alert"></p>
+    <form id="add-form" class="search-card row g-2 mb-3">
+      <label class="col-md-3 form-label">Bus number<input name="number" type="text" class="form-control" required maxlength="30"></label>
+      <label class="col-md-3 form-label">Operator<input name="operator" type="text" class="form-control" required ></label>
+      <label class="col-md-3 form-label">Bus name<input name="name" type="text" class="form-control" required ></label>
+      <label class="col-md-3 form-label">Seats<input name="seats" type="number" class="form-control" required min="1" max="60"></label>
+      <div class="col-md-3 align-self-end mb-2"><button class="btn btn-search w-100">Add bus</button></div>
     </form>
     <div class="table-responsive search-card">
       <table class="table mb-0" style="--bs-table-bg: transparent; --bs-table-color: var(--text)">
         <thead><tr><th>Number</th><th>Operator</th><th>Name</th><th>Seats</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody id="buses"></tbody>
+        <tbody id="rows"></tbody>
       </table>
     </div>
   </main>
+  <script src="../js/api.js"></script>
   <script src="../js/admin.js"></script>
+  <script src="../js/buses.js"></script>
 </body>
 </html>

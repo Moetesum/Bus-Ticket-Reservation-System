@@ -8,20 +8,17 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a></div>
-  </nav>
+  <nav class="site-nav"><div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a><a href="../index.html">Home</a></div></nav>
   <main class="container py-4">
     <h1 class="h3">Schedules</h1>
-    <p class="muted">Sample data until the backend is connected.</p>
+    <p id="message" class="error" role="alert"></p>
     <form id="add-form" class="search-card row g-2 mb-3">
-      <div class="col-md-3"><label class="form-label w-100">Bus number<input name="bus" type="text" class="form-control" required ></label></div>
-      <div class="col-md-3"><label class="form-label w-100">Route<input name="route" type="text" class="form-control" required ></label></div>
-      <div class="col-md-3"><label class="form-label w-100">Departure<input name="departure" type="datetime-local" class="form-control" required ></label></div>
-      <div class="col-md-3"><label class="form-label w-100">Arrival<input name="arrival" type="datetime-local" class="form-control" required ></label></div>
-      <div class="col-md-3"><label class="form-label w-100">Fare (Rs.)<input name="fare" type="number" class="form-control" required min="1"></label></div>
-      <div class="col-md-2 align-self-end mb-2"><button class="btn btn-search w-100">Add schedule</button></div>
-      <p id="message" class="error mb-0" role="alert"></p>
+      <label class="col-md-3 form-label">Bus<select name="bus_id" class="form-control" required></select></label>
+      <label class="col-md-3 form-label">Route<select name="route_id" class="form-control" required></select></label>
+      <label class="col-md-3 form-label">Departure<input name="departure" type="datetime-local" class="form-control" required ></label>
+      <label class="col-md-3 form-label">Arrival<input name="arrival" type="datetime-local" class="form-control" required ></label>
+      <label class="col-md-3 form-label">Fare (Rs.)<input name="fare" type="number" class="form-control" required min="1"></label>
+      <div class="col-md-3 align-self-end mb-2"><button class="btn btn-search w-100">Add schedule</button></div>
     </form>
     <div class="table-responsive search-card">
       <table class="table mb-0" style="--bs-table-bg: transparent; --bs-table-color: var(--text)">
@@ -30,6 +27,8 @@
       </table>
     </div>
   </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
   <script src="../js/schedules.js"></script>
 </body>
 </html>

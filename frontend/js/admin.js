@@ -1,44 +1,33 @@
-// SAMPLE DATA: replace with /api/admin/buses calls when the backend is ready.
-// The backend must also check that the user is an admin.
-const buses = [
-    { number: "BT-101", operator: "Sample Express", name: "Coach A", seats: 32, status: "active" },
-    { number: "BT-202", operator: "Demo Lines", name: "Coach B", seats: 32, status: "active" },
-  ];
-  const table = document.getElementById("buses");
-  const form = document.getElementById("bus-form");
-  
-  function render() {
-    table.textContent = "";
-    for (const bus of buses) {
-      const row = table.insertRow();
-      for (const value of [bus.number, bus.operator, bus.name, bus.seats, bus.status]) {
-        row.insertCell().textContent = value;
-      }
-      const button = document.createElement("button");
-      button.className = "btn btn-sm btn-outline-secondary";
-      button.textContent = bus.status === "active" ? "Deactivate" : "Activate";
-      button.addEventListener("click", () => {
-        bus.status = bus.status === "active" ? "inactive" : "active";
-        render();
-      });
-      row.insertCell().appendChild(button);
-    }
-  }
-  
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const bus = Object.fromEntries(new FormData(form));
-      const message = document.getElementById("message");
-      bus.number = bus.number.trim();
-      if (buses.some((b) => b.number.toLowerCase() === bus.number.toLowerCase())) {
-        message.textContent = "That bus number already exists.";
-        return;
-      }
-      message.textContent = "";
-      buses.push({ ...bus, status: "active" });
+// Shared helpers for the admin pages
+const message = document.getElementById("message");
+const showError = (error) => (message.textContent = error.message);
+
+function addRow(section, values) {
+  const row = section.insertRow();
+  for (const value of values) row.insertCell().textContent = value;
+  return row;
+}
+
+function addButton(row, label, onClick) {
+  const button = document.createElement("button");
+  button.className = "btn btn-sm btn-outline-secondary";
+  button.textContent = label;
+  button.addEventListener("click", () => onClick().catch(showError));
+  row.insertCell().appendChild(button);
+}
+
+// Send the add form to the API, then reload the table
+function handleForm(path, reload) {
+  const form = document.getElementById("add-form");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    message.textContent = "";
+    try {
+      await apiPost(path, Object.fromEntries(new FormData(form)));
       form.reset();
-      render();
-    });
-    render();
-  }
+      await reload();
+    } catch (error) {
+      showError(error);
+    }
+  });
+}

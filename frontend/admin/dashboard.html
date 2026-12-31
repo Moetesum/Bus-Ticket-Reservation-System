@@ -8,18 +8,18 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a></div>
-  </nav>
+  <nav class="site-nav"><div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a><a href="../index.html">Home</a></div></nav>
   <main class="container py-4">
     <h1 class="h3">Dashboard</h1>
-    <p class="muted">Sample data until the backend is connected.</p>
+    <p id="message" class="error" role="alert"></p>
     <div class="row g-3">
-      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Buses</p><p class="h2 mb-0">2</p></div></div>
-      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Routes</p><p class="h2 mb-0">3</p></div></div>
-      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Confirmed bookings</p><p class="h2 mb-0">5</p></div></div>
+      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Buses</p><p id="buses" class="h2 mb-0">-</p></div></div>
+      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Routes</p><p id="routes" class="h2 mb-0">-</p></div></div>
+      <div class="col-sm-4"><div class="search-card"><p class="muted mb-1">Confirmed bookings</p><p id="confirmed" class="h2 mb-0">-</p></div></div>
     </div>
   </main>
+  <script src="../js/api.js"></script>
   <script src="../js/admin.js"></script>
+  <script src="../js/dashboard.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from flask import Flask
 
+from .routes.admin import admin_bp
 from .routes.auth import auth_bp
 from .routes.bookings import bookings_bp
 from .routes.schedules import schedules_bp
@@ -18,6 +19,7 @@ def create_app():
         raise RuntimeError("SECRET_KEY is missing from .env")
     app.config.update(SECRET_KEY=secret, SESSION_COOKIE_SAMESITE="Lax")
 
+    app.register_blueprint(admin_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(bookings_bp)
     app.register_blueprint(schedules_bp)

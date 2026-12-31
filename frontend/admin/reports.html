@@ -8,12 +8,10 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a></div>
-  </nav>
+  <nav class="site-nav"><div class="container d-flex flex-wrap gap-3 py-3"><a href="dashboard.html">Dashboard</a><a href="buses.html">Buses</a><a href="routes.html">Routes</a><a href="schedules.html">Schedules</a><a href="reports.html">Reports</a><a href="../index.html">Home</a></div></nav>
   <main class="container py-4">
     <h1 class="h3">Reports</h1>
-    <p class="muted">Sample data until the backend is connected.</p>
+    <p id="message" class="error" role="alert"></p>
     <div class="table-responsive search-card">
       <table class="table mb-0" style="--bs-table-bg: transparent; --bs-table-color: var(--text)">
         <thead><tr><th>Route</th><th>Bookings</th><th>Cancelled</th><th>Revenue (Rs.)</th></tr></thead>
@@ -22,6 +20,8 @@
       </table>
     </div>
   </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
   <script src="../js/reports.js"></script>
 </body>
 </html>
