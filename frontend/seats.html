@@ -13,7 +13,7 @@
   </nav>
   <main class="container py-4">
     <h1 class="h3">Select your seats</h1>
-    <p class="muted">Green = available, blue with ✓ = selected, grey with ✕ = taken. Sample seat map.</p>
+    <p class="muted">Green = available, blue with ✓ = selected, grey with ✕ = taken.</p>
     <div class="search-card mx-auto" style="max-width: 320px">
       <p class="text-center muted">Front (driver)</p>
       <div id="seat-map" class="seat-map"></div>
@@ -21,6 +21,7 @@
     <p id="summary" class="mt-3" aria-live="polite"></p>
     <button id="continue" class="btn btn-search" disabled>Review booking</button>
   </main>
+  <script src="js/api.js"></script>
   <script src="js/seats.js"></script>
 </body>
 </html>
