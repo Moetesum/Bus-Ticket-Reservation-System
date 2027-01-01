@@ -1,29 +1,7 @@
-
 from app.db import get_connection
 
 
 def test_database_connection():
-    try:
-        with get_connection() as connection:
-            with connection.cursor() as cursor:
-                cursor.execute("""
-                    SELECT
-                        current_database(),
-                        current_user,
-                        version();
-                """)
-
-                result = cursor.fetchone()
-
-                print("\nPostgreSQL connection successful!")
-                print("Database:", result[0])
-                print("User:", result[1])
-                print("Version:", result[2])
-
-    except Exception as error:
-        print("\nDatabase connection failed!")
-        print("Error:", error)
-
-
-if __name__ == "__main__":
-    test_database_connection()
+    # No try/except: if the database is down, this test must fail
+    with get_connection() as connection:
+        assert connection.execute("SELECT 1").fetchone()[0] == 1
