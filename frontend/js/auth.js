@@ -17,8 +17,8 @@ form.addEventListener("submit", async (event) => {
   // The register page has a confirm field; the sign-in page does not
   const path = confirmField ? "/api/auth/register" : "/api/auth/login";
   try {
-    await apiPost(path, Object.fromEntries(new FormData(form)));
-    location.href = "index.html";
+    const user = await apiPost(path, Object.fromEntries(new FormData(form)));
+    location.href = user.role === "admin" ? "/admin/dashboard.html" : "/index.html";
   } catch (error) {
     message.className = "error";
     message.textContent = error.message;

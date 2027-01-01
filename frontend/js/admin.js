@@ -4,7 +4,13 @@ const showError = (error) => (message.textContent = error.message);
 
 function addRow(section, values) {
   const row = section.insertRow();
-  for (const value of values) row.insertCell().textContent = value;
+  for (const value of values) {
+    const cell = row.insertCell();
+    const isStatus = ["active", "inactive", "scheduled", "cancelled"].includes(value);
+    const target = isStatus ? cell.appendChild(document.createElement("span")) : cell;
+    if (isStatus) target.className = `status ${value}`;
+    target.textContent = value;
+  }
   return row;
 }
 

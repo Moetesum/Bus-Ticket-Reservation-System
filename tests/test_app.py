@@ -45,3 +45,12 @@ def test_cancelled_seat_can_be_booked_again(new_user, schedule_id):
     assert second.post(f"/api/bookings/{booking_id}/cancel", json={}).status_code == 409
     assert first.post(f"/api/bookings/{booking_id}/cancel", json={}).status_code == 200
     assert book(second, schedule_id, ["3"]).status_code == 201
+
+
+def test_pages_are_protected_by_role(app, new_user):
+    anonymous, user = app.test_client(), new_user("p@test.com")
+    for path in ["/", "/index.html", "/admin/dashboard.html", "/js/../admin/dashboard.html"]:
+        assert anonymous.get(path).headers["Location"] == "/login.html"
+    assert anonymous.get("/login.html").status_code == 200
+    assert user.get("/admin/dashboard.html").headers["Location"] == "/index.html"
+    assert user.get("/index.html").status_code == 200

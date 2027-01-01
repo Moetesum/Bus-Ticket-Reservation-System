@@ -24,7 +24,7 @@ async function render() {
     add(card, "h2", `${booking.origin} to ${booking.destination} (${booking.booking_reference})`, "h5");
     const departs = new Date(booking.departure_at);
     add(card, "p", `${departs.toLocaleString()} | Seats: ${booking.seats.join(", ")} | Rs. ${booking.total_amount}`, "mb-1");
-    add(card, "p", `Status: ${booking.status}`, "muted");
+    add(add(card, "p"), "span", booking.status, `status ${booking.status}`);
 
     if (booking.status === "confirmed" && departs > new Date()) {
       add(card, "button", "Cancel booking", "btn btn-outline-danger").addEventListener("click", async () => {
